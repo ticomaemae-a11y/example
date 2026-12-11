@@ -1,0 +1,562 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday💜</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #f4dff2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+/* LOADING SCREEN */
+
+#loadingScreen {
+    position: fixed;
+    inset: 0;
+    background: #f4dff2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    text-align: center;
+    padding: 20px;
+}
+
+#loadingScreen h2 {
+    color: #72558F;
+    font-family: Georgia, serif;
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+#loadingText {
+    color: #8064A2;
+    font-size: 15px;
+}
+
+.progress-container {
+    width: 250px;
+    height: 12px;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+#progressBar {
+    width: 0%;
+    height: 100%;
+    background: #8064A2;
+    border-radius: 20px;
+    transition: width 0.1s;
+}
+
+#percentage {
+    color: #72558F;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+/* MAIN CONTENT */
+
+.container {
+    text-align: center;
+}
+
+h1 {
+    color: #72558F;
+    font-family: Georgia, serif;
+    margin-bottom: 35px;
+    font-size: 34px;
+}
+
+/* ENVELOPE */
+
+.envelope {
+    position: relative;
+    width: 340px;
+    height: 230px;
+    margin: auto;
+    background: #8064A2;
+    cursor: pointer;
+    perspective: 1000px;
+}
+
+.back {
+    position: absolute;
+    inset: 0;
+    background: #9B83BC;
+    z-index: 1;
+}
+
+/* LETTER INSIDE ENVELOPE */
+
+.letter {
+    position: absolute;
+    width: 290px;
+    height: 210px;
+    background: #fffaf4;
+    left: 25px;
+    bottom: 8px;
+    padding: 25px 15px;
+    color: #72558F;
+    z-index: 2;
+    transition: transform 1s ease;
+    cursor: pointer;
+}
+
+.letter h2 {
+    font-family: cursive;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.letter p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ENVELOPE FRONT */
+
+.left {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    border-top: 115px solid transparent;
+    border-bottom: 115px solid transparent;
+    border-left: 170px solid #9075B1;
+    z-index: 4;
+}
+
+.right {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    border-top: 115px solid transparent;
+    border-bottom: 115px solid transparent;
+    border-right: 170px solid #A48BC7;
+    z-index: 4;
+}
+
+.pocket {
+    position: absolute;
+    bottom: 0;
+    border-left: 170px solid transparent;
+    border-right: 170px solid transparent;
+    border-bottom: 145px solid #72558F;
+    z-index: 5;
+}
+
+/* TOP FLAP */
+
+.flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 170px solid transparent;
+    border-right: 170px solid transparent;
+    border-top: 130px solid #A48BC7;
+    transform-origin: top;
+    transition: transform 0.8s ease;
+    z-index: 7;
+}
+
+/* GOLD HEART SEAL */
+
+.seal {
+    position: absolute;
+    top: 85px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 62px;
+    height: 62px;
+    background: radial-gradient(circle, #f8e0ac, #b78a4d);
+    border: 5px double #e6c58a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    color: #9c7040;
+    z-index: 8;
+    transition: opacity 0.4s;
+}
+
+/* OPEN ENVELOPE */
+
+.envelope.open .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.open .seal {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* LETTER SLIDES UP */
+
+.envelope.open .letter {
+    transform: translateY(-135px);
+    z-index: 3;
+}
+
+/* INSTRUCTIONS */
+
+.instruction {
+    color: #72558F;
+    margin-top: 45px;
+    font-size: 14px;
+}
+
+/* FLOATING HEARTS */
+
+.heart {
+    position: fixed;
+    font-size: 35px;
+    pointer-events: none;
+    animation: float 3s ease-in-out infinite;
+}
+
+.heart.one {
+    top: 15%;
+    right: 15%;
+}
+
+.heart.two {
+    top: 30%;
+    right: 25%;
+    animation-delay: 1s;
+}
+
+.heart.three {
+    top: 20%;
+    left: 15%;
+    animation-delay: 0.5s;
+}
+
+.heart.four {
+    bottom: 15%;
+    left: 20%;
+    animation-delay: 1.5s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+/* COMPLETE LOVE LETTER */
+
+.full-letter {
+    position: fixed;
+    inset: 0;
+    background: #0008;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 20;
+}
+
+.full-letter.show {
+    display: flex;
+}
+
+.paper {
+    background: #fffaf4;
+    width: 100%;
+    max-width: 450px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 35px 28px;
+    border-radius: 5px;
+    color: #72558F;
+    box-shadow: 0 10px 35px #0003;
+    animation: appear 0.8s ease;
+}
+
+@keyframes appear {
+    from {
+        transform: translateY(100px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.paper h2 {
+    font-family: cursive;
+    font-size: 38px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.paper .subtitle {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.paper p {
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.paper button {
+    display: block;
+    margin: 25px auto 0;
+    padding: 11px 25px;
+    background: #8064A2;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+@media(max-width: 450px) {
+    .envelope {
+        transform: scale(0.9);
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .heart {
+        font-size: 25px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOADING SCREEN -->
+
+<div id="loadingScreen">
+
+    <h2>Wait a little... 💜</h2>
+
+    <p id="loadingText">
+        Preparing something for you...
+    </p>
+
+    <div class="progress-container">
+        <div id="progressBar"></div>
+    </div>
+
+    <p id="percentage">0%</p>
+
+</div>
+
+<!-- MAIN CONTENT -->
+
+<div class="container">
+
+    <h1>HAPPY BIRTHDAY 💜</h1>
+
+    <div class="envelope" id="envelope">
+
+        <div class="back"></div>
+
+        <!-- LETTER INSIDE ENVELOPE -->
+
+        <div class="letter" id="letter">
+
+            <h2>Lovee,</h2>
+
+            <p>Happy Birthday 💜</p>
+
+            <p>I hope you like it...</p>
+
+            <p>Tap this letter to read it ♡</p>
+
+        </div>
+
+        <!-- ENVELOPE PARTS -->
+
+        <div class="left"></div>
+        <div class="right"></div>
+        <div class="pocket"></div>
+        <div class="flap"></div>
+
+        <!-- GOLD SEAL -->
+
+        <div class="seal">♡</div>
+
+    </div>
+
+    <p class="instruction" id="instruction">
+        (tap on the envelope to open)
+    </p>
+
+</div>
+
+<!-- FLOATING HEARTS -->
+
+<div class="heart one">💜</div>
+<div class="heart two">💜</div>
+<div class="heart three">💜</div>
+<div class="heart four">💜</div>
+
+<!-- COMPLETE LOVE LETTER -->
+
+<div class="full-letter" id="fullLetter">
+
+    <div class="paper">
+
+        <h2>Lovee,</h2>
+
+        <p class="subtitle">happy birthday baby masungit haha ♡</p>
+
+        <p>
+            Happy Birthday!
+
+            <br><br>
+
+            First of all, I want to thank God for giving you another year of life. I hope your special day brings you happiness, peace, and everything your heart wishes for.
+
+            <br><br>
+
+            Gusto ko lang sabihin kung gaano ako ka thankful that you came into mylife, Thank you for being part of my everyday happiness, for making me smile, and sa pag iintindi saak, I'm sorry sa pagiging makulit..
+
+            <br><br>
+
+            As you enter another year of your life, I wish you success in everything you do. Sana ma achieve mo lahat ng dreams mo, malagpasan mo ang challenges, and mag focus sim study lovee huh! Always remember na I believe in you, and I'm always proud of you.
+
+            <br><br>
+
+            Iloveyouu u so much. Always remember that. 💜
+
+            <br><br>
+
+            With all my love,
+
+            <br>
+
+            Your makulit na baby haha ♡
+        </p>
+
+        <button onclick="closeLetter()">Close Letter</button>
+
+    </div>
+
+</div>
+
+<script>
+
+/* LOADING SCREEN ANIMATION */
+
+let progress = 0;
+
+const loadingInterval = setInterval(function() {
+
+    progress++;
+
+    document.getElementById("progressBar").style.width =
+        progress + "%";
+
+    document.getElementById("percentage").textContent =
+        progress + "%";
+
+    if (progress >= 100) {
+
+        clearInterval(loadingInterval);
+
+        document.getElementById("loadingText").textContent =
+            "Sorry Busy haha ❤️";
+
+        setTimeout(function() {
+
+            document.getElementById("loadingScreen").style.display = "none";
+
+        }, 2500);
+
+    }
+
+}, 50);
+
+
+/* ORIGINAL ENVELOPE JAVASCRIPT */
+
+const envelope = document.getElementById("envelope");
+const letter = document.getElementById("letter");
+const fullLetter = document.getElementById("fullLetter");
+const instruction = document.getElementById("instruction");
+
+let opened = false;
+
+/* FIRST TAP: OPEN ENVELOPE */
+
+envelope.addEventListener("click", function() {
+
+    if (!opened) {
+
+        envelope.classList.add("open");
+
+        opened = true;
+
+        instruction.textContent =
+        "(tap on the letter to read it!)";
+
+    }
+
+});
+
+/* SECOND TAP: SHOW COMPLETE LETTER */
+
+letter.addEventListener("click", function(event) {
+
+    if (opened) {
+
+        event.stopPropagation();
+
+        fullLetter.classList.add("show");
+
+    }
+
+});
+
+/* CLOSE LETTER */
+
+function closeLetter() {
+    fullLetter.classList.remove("show");
+}
+
+fullLetter.addEventListener("click", function(event) {
+
+    if (event.target === fullLetter) {
+        closeLetter();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
